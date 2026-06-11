@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <!-- CONFIG -->
+    <meta charset="UTF-8">
+
+    <meta 
+        name="viewport" 
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>EduSystem Premium</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="inicial.css">
+
+    <!-- ICONS -->
+    <link 
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <!-- CHART -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         LOGIN
+    ========================== -->
+
+    <section id="loginArea" class="login-area">
+
+        <div class="login-card">
+
+            <div class="login-icon">
+
+                <i class="fa-solid fa-user-lock"></i>
+
+            </div>
+
+            <h1>Login Professor</h1>
+
+            <p>
+                Acesse o sistema escolar 
+            </p>
+
+            <input
+                type="text"
+                id="user"
+                placeholder="Usuário"
+            >
+
+            <input
+                type="password"
+                id="pass"
+                placeholder="Senha"
+            >
+
+            <button onclick="entrar()">
+
+                Entrar no Sistema
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         SISTEMA
+    ========================== -->
+
+    <div id="sistema" class="hidden">
+
+        <!-- =========================
+             NAVBAR
+        ========================== -->
+
+        <nav class="navbar">
+
+            <!-- LOGO -->
+            <div class="logo">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+                <span>EduSystem</span>
+
+            </div>
+
+            <!-- LINKS -->
+            <div class="nav-links">
+
+                <a href="#">
+                    Início
+                </a>
+
+                <a href="#">
+                    Alunos
+                </a>
+
+                <a href="#">
+                    Notas
+                </a>
+
+                <a href="#">
+                    Relatórios
+                </a>
+
+            </div>
+
+            <!-- BOTÕES -->
+            <div style="display:flex; align-items:center;">
+
+                <!-- CRIAR CONTA -->
+                <button 
+                    class="create-btn"
+                    onclick="abrirCadastro()"
+                >
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Criar Conta
+
+                </button>
+
+                <!-- SAIR -->
+                <button 
+                    class="logout-btn"
+                    onclick="sair()"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    Sair
+
+                </button>
+
+            </div>
+
+        </nav>
+
+        <!-- =========================
+             MAIN
+        ========================== -->
+
+        <main>
+
+            <!-- HERO -->
+            <section class="hero">
+
+                <div class="hero-text">
+
+                    <h1>
+
+                        Bem-vindo Professor 👋
+
+                    </h1>
+
+                    <p>
+
+                        Gerencie alunos, notas,
+                        gráficos e ocorrências
+                        em um sistema moderno,
+                        rápido e inteligente.
+
+                    </p>
+
+                </div>
+
+                <div class="hero-image">
+
+                    <i class="fa-solid fa-school"></i>
+
+                </div>
+
+            </section>
+
+            <!-- =========================
+                 CARDS
+            ========================== -->
+
+            <section class="cards">
+
+                <!-- =========================
+                     CARD NOTAS
+                ========================== -->
+
+                <div class="card">
+
+                    <h2>
+
+                        <i class="fa-solid fa-book"></i>
+
+                        Cadastro de Notas
+
+                    </h2>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        placeholder="Nome do aluno"
+                    >
+
+                    <input
+                        type="number"
+                        id="nota"
+                        placeholder="Nota"
+                    >
+
+                    <button onclick="addAluno()">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Adicionar
+
+                    </button>
+
+                    <div id="lista"></div>
+
+                </div>
+
+                <!-- =========================
+                     CARD GRÁFICO
+                ========================== -->
+
+                <div class="card">
+
+                    <h2>
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        Desempenho
+
+                    </h2>
+
+                    <canvas id="chart"></canvas>
+
+                </div>
+
+                <!-- =========================
+                     CARD OCORRÊNCIAS
+                ========================== -->
+
+                <div class="card">
+
+                    <h2>
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        Ocorrências
+
+                    </h2>
+
+                    <input
+                        type="text"
+                        id="alunoOc"
+                        placeholder="Aluno"
+                    >
+
+                    <input
+                        type="text"
+                        id="textoOc"
+                        placeholder="Ocorrência"
+                    >
+
+                    <button onclick="addOc()">
+
+                        <i class="fa-solid fa-bell"></i>
+
+                        Registrar
+
+                    </button>
+
+                    <div id="listaOc"></div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JS -->
+    <script src="inicial.js"></script>
+<!-- =========================
+     ABA ERRO LOGIN
+========================= -->
+
+<div id="erroLogin" class="erro-box hidden">
+
+    <div class="erro-card">
+
+        <i class="fa-solid fa-circle-xmark"></i>
+
+        <h2>Usuário não encontrado</h2>
+
+        <p>
+            Verifique o usuário ou senha e tente novamente.
+        </p>
+
+        <button onclick="fecharErro()">
+            Fechar
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>
